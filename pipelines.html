@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tangail Suite — TAANT · SUTRA · RONG · KANTHA | Md. Al Hadi Islam</title>
+<meta name="description" content="Four metagenomics pipelines named after the handloom traditions of Tangail: TAANT (taxon-resolved function), SUTRA (genome-resolved evidence), RONG (metabolites) and KANTHA (the discarded half of the metagenome).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hadirownok.github.io/pipelines.html">
+<meta property="og:title" content="The Tangail Suite — four metagenomics pipelines">
+<meta property="og:description" content="TAANT, SUTRA, RONG and KANTHA — named after the handloom of Tangail. Each one answers a question community totals cannot.">
+<meta property="og:image" content="https://hadirownok.github.io/og-image.png">
+<link rel="icon" href="assets/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#182335;--navy2:#121b2b;--amber:#e15546;--coral:#eeaf9d;--bg:#f7f4ea;--ink:#1c2333;--muted:#5f687a;--line:#e6dfcd;
+  --blue:#3b82c4;--red:#e0423a;--yellow:#f6c34a;--green:#6fc2a5;--violet:#7c4dd6;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+
+.topnav{position:sticky;top:0;z-index:50;background:var(--navy2);color:#fff}
+.topnav .wrap{max-width:none;padding:0 clamp(20px,4vw,64px);height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;display:block;background:var(--blue)}
+.dots i:nth-child(2){background:var(--red)}.dots i:nth-child(3){background:var(--yellow)}
+.tl{display:flex;gap:24px}.tl a{color:#d7deea;text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}.tl a:hover{color:var(--amber)}
+
+/* ---------- hero ---------- */
+header.hero{background:radial-gradient(900px 480px at 88% 0%,rgba(225,85,70,.13),transparent 60%),
+  radial-gradient(700px 420px at 0% 110%,rgba(111,194,165,.15),transparent 60%),var(--navy);color:#fff;padding:70px 0 120px;position:relative;overflow:hidden}
+.loom{position:absolute;inset:0;opacity:.3;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#9fb3d1}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--amber);border-radius:2px}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.03;margin:14px 0 16px;max-width:15ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:17.5px;line-height:1.7;color:#cbd5e4;max-width:660px;margin:0 0 26px}
+.lede b{color:#fff;font-weight:700}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.names a{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:.06em;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;transition:transform .25s var(--ease),border-color .25s,background .25s}
+.names a:hover{transform:translateY(-3px);border-color:var(--amber);background:rgba(225,85,70,.1)}
+.names i{width:9px;height:9px;border-radius:50%;background:var(--c);display:block}
+.quote{border-left:3px solid var(--amber);padding:4px 0 4px 18px;max-width:640px;font-family:"Source Serif 4",Georgia,serif;font-size:17.5px;line-height:1.6;color:#dde5f0}
+
+/* ---------- stat band ---------- */
+.band{margin-top:-72px;position:relative;z-index:5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px 18px;position:relative;overflow:hidden;
+  box-shadow:0 18px 40px -26px rgba(29,47,82,.45);transition:transform .3s var(--ease)}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.stat:hover{transform:translateY(-5px)}
+.stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:5px;line-height:1.45}
+
+/* ---------- pipeline sections ---------- */
+section.pipe{padding:84px 0 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.phead{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;margin-bottom:26px}
+.mark{width:92px;height:92px;border-radius:14px;display:grid;place-items:center;background:var(--c);flex:none;
+  box-shadow:0 18px 36px -20px var(--c);transition:transform .4s var(--ease)}
+.phead:hover .mark{transform:rotate(-5deg) scale(1.04)}
+.mark svg{width:56px;height:56px}
+.ptitle{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.ptitle h2{font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-.04em;margin:0;line-height:1}
+.ptag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;
+  background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
+.psub{font-size:19px;font-weight:700;color:var(--ink);margin:8px 0 0}
+.pline{font-size:16px;color:var(--muted);margin:4px 0 0;max-width:62ch}
+.meaning{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--c);border-radius:6px;padding:26px 30px;margin-bottom:24px;box-shadow:0 20px 44px -36px rgba(29,47,82,.5)}
+.meaning p{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.65;color:#39414f}
+.meaning p em{color:var(--c);font-style:normal;font-weight:600}
+.asks{display:grid;gap:10px}
+.asks div{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;font-weight:600;color:#2b3446}
+.asks span{color:var(--c);font-weight:800;flex:none}
+.asks small{display:block;font-weight:500;font-size:13.5px;color:var(--muted)}
+
+.probs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.prob{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px;position:relative;overflow:hidden;
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.prob:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 32%,var(--line));box-shadow:0 18px 36px -28px rgba(29,47,82,.6)}
+.prob .n{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--c);display:block;margin-bottom:7px}
+.prob b{display:block;font-size:17px;font-weight:800;letter-spacing:-.015em;line-height:1.3;margin-bottom:7px}
+.prob p{margin:0;font-size:14.5px;color:#4d5668;line-height:1.55}
+.prob .fix{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #e2e5ea;font-size:14.5px;color:#2b3446}
+.prob .fix b{display:inline;font-size:14.5px;color:var(--c);letter-spacing:0}
+.delta{display:inline-flex;align-items:center;gap:9px;margin-top:11px;font-size:13px;font-weight:700;background:#f4f7fb;border:1px solid #e3e9f1;border-radius:6px;padding:6px 11px}
+.delta i{font-style:normal;color:#8a93a3;text-decoration:line-through}
+.delta s{text-decoration:none;color:var(--c)}
+
+/* ---------- access ---------- */
+.access{margin:70px 0 0;background:linear-gradient(135deg,var(--navy),#24406e);color:#fff;border-radius:8px;padding:40px clamp(24px,4vw,48px);
+  position:relative;overflow:hidden;box-shadow:0 30px 60px -40px rgba(29,47,82,.9)}
+.access::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(225,85,70,.16),transparent 70%)}
+.access .k{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--amber)}
+.access h3{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.03em;margin:10px 0 12px}
+.access p{margin:0 0 22px;color:#cbd5e4;font-size:16px;max-width:66ch;position:relative;z-index:1}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;text-decoration:none;padding:13px 22px;border-radius:8px;
+  transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn svg{width:17px;height:17px}
+.btn.am{background:var(--amber);color:#fff}
+.btn.gh{background:#fff;color:#1f2328}
+.btn.ghost{border:1px solid rgba(255,255,255,.34);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+footer{border-top:1px solid var(--line);margin-top:76px;padding:26px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ded{font-family:"Source Serif 4",Georgia,serif;font-size:15.5px;color:#4d5668;text-align:center;margin:46px auto 0;max-width:60ch;line-height:1.6}
+
+@media (max-width:1000px){
+  .tl{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .meaning,.probs{grid-template-columns:1fr}
+  .phead{grid-template-columns:1fr;gap:16px}
+  .mark{width:72px;height:72px}.mark svg{width:44px;height:44px}
+}
+@media (max-width:620px){.stats{grid-template-columns:1fr}}
+
+.hbart{margin:0 0 22px;background:#fbf8f0;border:1px solid #e7e0cf;border-radius:6px;overflow:hidden;cursor:zoom-in;
+  box-shadow:0 20px 44px -36px rgba(24,35,53,.55);transition:transform .35s var(--ease),box-shadow .35s}
+.hbart:hover{transform:translateY(-4px);box-shadow:0 26px 48px -34px rgba(24,35,53,.6)}
+.hbart img{display:block;width:100%;height:auto}
+.hbart figcaption{padding:11px 18px 13px;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:14.5px;color:#6b7280;border-top:1px solid #efe9da}
+.lb{position:fixed;inset:0;background:rgba(10,16,26,.9);display:none;align-items:center;justify-content:center;z-index:120;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:min(1200px,94vw);max-height:84vh;border-radius:8px;background:#fbf8f0;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.lb .x{position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#e3e9f3;font-weight:600;margin:0}
+</style>
+</head>
+<body>
+
+<nav class="topnav"><div class="wrap">
+  <a class="brand" href="index.html"><span class="dots"><i></i><i></i><i></i></span>Md. Al Hadi Islam</a>
+  <div class="tl">
+    <a href="#taant">TAANT</a><a href="#sutra">SUTRA</a><a href="#rong">RONG</a><a href="#kantha">KANTHA</a>
+    <a href="#access">Access</a><a href="index.html">Portfolio</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <svg class="loom" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#ffffff" stroke-width="1">
+      <g opacity=".22">
+        <path d="M0 70h1200M0 140h1200M0 210h1200M0 280h1200M0 350h1200M0 420h1200M0 490h1200"/>
+      </g>
+      <g opacity=".14">
+        <path d="M60 0v520M140 0v520M220 0v520M300 0v520M380 0v520M460 0v520M540 0v520M620 0v520M700 0v520M780 0v520M860 0v520M940 0v520M1020 0v520M1100 0v520"/>
+      </g>
+    </g>
+    <g opacity=".5">
+      <path d="M0 140h1200" stroke="#e15546" stroke-width="2.5" stroke-dasharray="80 60"/>
+      <path d="M0 280h1200" stroke="#6fc2a5" stroke-width="2.5" stroke-dasharray="120 90"/>
+      <path d="M0 420h1200" stroke="#eeaf9d" stroke-width="2.5" stroke-dasharray="60 110"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">A suite of metagenomics pipelines</span>
+    <h1>Named after the looms of <em>Tangail</em>.</h1>
+    <p class="lede">Four pipelines built around one idea: a microbial community should be read the way a Tangail weaver reads cloth — <b>every thread held on its own</b>, joined only on purpose. Standard pipelines melt the threads into a single community total. These keep each organism visible, from the first read to the last claim.</p>
+    <div class="names">
+      <a href="#taant" style="--c:var(--amber)"><i></i>TAANT</a>
+      <a href="#sutra" style="--c:var(--green)"><i></i>SUTRA</a>
+      <a href="#rong" style="--c:var(--coral)"><i></i>RONG</a>
+      <a href="#kantha" style="--c:var(--violet)"><i></i>KANTHA</a>
+    </div>
+    <p class="quote">“On a loom no thread is melted into the others. Pull a thread out and you can still see exactly which one it was, and what it was holding up.”</p>
+  </div>
+</header>
+
+<section class="band"><div class="wrap"><div class="stats">
+  <div class="stat" style="--c:var(--amber)"><b>4</b><span>pipelines, designed as one connected suite</span></div>
+  <div class="stat" style="--c:var(--green)"><b>20+</b><span>named failure modes identified and corrected</span></div>
+  <div class="stat" style="--c:var(--blue)"><b>Reads → genomes</b><span>function, resistance, mobility and chemistry</span></div>
+  <div class="stat" style="--c:var(--violet)"><b>Evidence-graded</b><span>every claim carries how far the data supports it</span></div>
+</div></div></section>
+
+<!-- ================= TAANT ================= -->
+<section class="pipe" id="taant" style="--c:#c98a10"><div class="wrap">
+  <div class="phead reveal">
+    <div class="mark" style="--c:#c98a10">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+        <path d="M8 14h32M8 24h32M8 34h32"/><path d="M14 8v32M24 8v32M34 8v32" opacity=".55"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ptitle"><h2>TAANT</h2><span class="ptag">Taxon-resolved function</span></div>
+      <p class="psub">From reads to who carries what — and what is moving between them.</p>
+      <p class="pline">Taxon-resolved functional metagenomics: function, resistance and mobility reported per organism rather than as one community total.</p>
+    </div>
+  </div>
+
+  <figure class="hbart reveal zoom" data-src="assets/suite/taant.jpg" data-cap="TAANT — from the handbook">
+    <img src="assets/suite/taant.jpg" alt="TAANT handbook illustration">
+    <figcaption>one taxon, one thread — and one cloth</figcaption>
+  </figure>
+  <div class="meaning reveal">
+    <p><em>Taant</em> is the handloom of Tangail. On a loom no thread is melted into the others — each is held on its own, crossed with the next in a fixed order, and only at the end do they become one cloth. A metagenome is woven the same way. TAANT keeps <em>each taxon on its own thread</em> through every step, and joins the threads only when you ask it to.</p>
+    <div class="asks">
+      <div><span>→</span><div>Who carries this function?<small>not whether the community has it</small></div></div>
+      <div><span>→</span><div>Does the same organism carry the resistance — and is that resistance moving?<small>the question a total cannot answer</small></div></div>
+      <div><span>→</span><div>What does the community lose if that one organism goes?<small>dominance, backup, knock-out</small></div></div>
+    </div>
+  </div>
+
+  <div class="probs">
+    <div class="prob reveal"><span class="n">PROBLEM 01</span><b>The total hides who does the work</b>
+      <p>Pipelines add every organism's genes into one number. You learn that the community can do something, not who does it.</p>
+      <span class="fix"><b>Solved:</b> per-taxon rows are kept to the end, and every function carries a dominance score, a backup count and a knock-out test.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 02</span><b>“Present” is not “complete”</b>
+      <p>A pathway is called present when any single gene is found, even with a required step missing.</p>
+      <span class="fix"><b>Solved:</b> completeness follows KEGG's own module definitions — required steps, alternatives, complexes and optional steps.</span>
+      <span class="delta"><i>3 of 4 steps = “present”</i><s>every required step, or not complete</s></span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 03</span><b>The same gene counted twice</b>
+      <p>Community totals and per-taxon rows sit in the same table; adding them counts each function twice and inflates every abundance.</p>
+      <span class="fix"><b>Solved:</b> totals and per-taxon rows are split before anything is summed, and unassigned rows are kept out of the carrier.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 04</span><b>Sequencing depth posing as biology</b>
+      <p>When one group's reads align better, that group appears to carry thousands more functions than the other.</p>
+      <span class="fix"><b>Solved:</b> alignment rate is the first figure drawn, and a core-only test flags any difference that merely follows it.</span>
+      <span class="delta"><i>3,647 vs 3 enriched</i><s>141 vs 274, centred on no change</s></span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 05</span><b>A pathway nobody finishes alone</b>
+      <p>The community looks complete, but the steps are split across different organisms — a partnership, not a capability.</p>
+      <span class="fix"><b>Solved:</b> each module is compared with the best single taxon, and the smallest set of partners that completes it is reported.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 06</span><b>Resistance without an address</b>
+      <p>A resistance gene is reported for the sample, with no way to say which organism holds it or whether it can move.</p>
+      <span class="fix"><b>Solved:</b> resistance, plasmids, integrons and gene clusters are linked back to their carrier and to their genetic context.</span></div>
+  </div>
+</div></section>
+
+<!-- ================= SUTRA ================= -->
+<section class="pipe" id="sutra" style="--c:#1f7a5a"><div class="wrap">
+  <div class="phead reveal">
+    <div class="mark" style="--c:#1f7a5a">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+        <path d="M10 38c0-16 28-12 28-28"/><circle cx="38" cy="10" r="3.4" fill="#fff" stroke="none"/>
+        <circle cx="10" cy="38" r="3.4" fill="#fff" stroke="none"/><path d="M16 30c6-2 10-6 12-12" opacity=".55"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ptitle"><h2>SUTRA</h2><span class="ptag">Genome-resolved evidence</span></div>
+      <p class="psub">From the community to each genome — and back to the sample.</p>
+      <p class="pline">Genome-resolved metagenomics in which every claim, including every absence, carries the evidence behind it.</p>
+    </div>
+  </div>
+
+  <figure class="hbart reveal zoom" data-src="assets/suite/sutra.jpg" data-cap="SUTRA — from the handbook">
+    <img src="assets/suite/sutra.jpg" alt="SUTRA handbook illustration">
+    <figcaption>one thread, followed out of the community</figcaption>
+  </figure>
+  <div class="meaning reveal">
+    <p><em>Sutra</em> means a thread. It also means a clue — the one fact that lets you follow a story to its end. TAANT weaves a community's threads into one cloth and keeps each visible. SUTRA <em>picks a single thread out of that cloth</em>, follows it to its genome, and asks what it carries, what it can make, what is moving through it, and how sure we are of each answer.</p>
+    <div class="asks">
+      <div><span>→</span><div>Is this gene missing, or just not recovered?<small>absence as a result, not a gap</small></div></div>
+      <div><span>→</span><div>Is this resistance on something that moves?<small>plasmid, phage, integron</small></div></div>
+      <div><span>→</span><div>Has it moved recently, and between whom?<small>same gene, same flanks</small></div></div>
+    </div>
+  </div>
+
+  <div class="probs">
+    <div class="prob reveal"><span class="n">PROBLEM 01</span><b>One binner, one sample</b>
+      <p>Bins drawn by a single binner from a single sample's coverage stay small and broken, and whole genomes are lost.</p>
+      <span class="fix"><b>Solved:</b> three binners and coverage from every sample, refined and dereplicated into one non-redundant set.</span>
+      <span class="delta"><i>55% recovered</i><s>92% recovered</s></span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 02</span><b>Two organisms passing as one</b>
+      <p>A bin can look complete while actually being a mixture of lineages, and everything inferred from it is then wrong.</p>
+      <span class="fix"><b>Solved:</b> completeness and contamination are measured, and a separate test asks whether the genes really come from one lineage.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 03</span><b>Missing from a half-finished genome</b>
+      <p>A gene absent from an incomplete genome is written down as absent, when it may simply never have been recovered.</p>
+      <span class="fix"><b>Solved:</b> every gene is reported as present, absent or <i>undetermined</i>; absence is claimed only when the reads agree.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 04</span><b>Resistance on a broken contig</b>
+      <p>A resistance gene sitting near an assembly break is credited to whichever organism the contig happened to land in.</p>
+      <span class="fix"><b>Solved:</b> genes near a break are marked undetermined and followed through the assembly graph past the break, so none is credited to the wrong organism.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 05</span><b>Mobility asserted, not shown</b>
+      <p>Elements are called chromosomal or mobile by assumption, and recent transfer is inferred without a test.</p>
+      <span class="fix"><b>Solved:</b> mobility is evidenced from context, and recent transfer is supported by the same gene carrying the same flanking sequence in two genomes.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 06</span><b>A genome that is really several strains</b>
+      <p>A single bin can average over strains that differ in exactly the traits being reported.</p>
+      <span class="fix"><b>Solved:</b> sequence types and serotypes are reported, and strain sharing between samples is tested directly.</span></div>
+  </div>
+</div></section>
+
+<!-- ================= RONG ================= -->
+<section class="pipe" id="rong" style="--c:#c2522f"><div class="wrap">
+  <div class="phead reveal">
+    <div class="mark" style="--c:#c2522f">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="18" cy="20" r="9"/><circle cx="30" cy="20" r="9" opacity=".65"/><circle cx="24" cy="31" r="9" opacity=".45"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ptitle"><h2>RONG</h2><span class="ptag">Metabolites, with evidence</span><span class="ptag" style="--c:#8a93a3;color:#6b7280;background:#f3f4f6;border-color:#e5e7eb">In development</span></div>
+      <p class="psub">From genes to the chemistry they can make.</p>
+      <p class="pline">Every metabolite claim placed on an explicit evidence ladder, with production and consumption counted together.</p>
+    </div>
+  </div>
+
+  <figure class="hbart reveal zoom" data-src="assets/suite/rong.jpg" data-cap="RONG — from the handbook">
+    <img src="assets/suite/rong.jpg" alt="RONG handbook illustration">
+    <figcaption>undyed thread, dyed: together, a new colour</figcaption>
+  </figure>
+  <div class="meaning reveal">
+    <p><em>Rong</em> means colour. On a Tangail sari the colour is chemistry: indigo, madder, turmeric, lac — each one a molecule made by a plant, an insect or a fermenting microbe, soaked into the thread. RONG asks <em>what colour each thread carries</em>: which molecules the community can make, which it uses up, who is responsible, and how far the evidence for each one really goes.</p>
+    <div class="asks">
+      <div><span>→</span><div>What can this community make, and what does it use up?<small>production and consumption, side by side</small></div></div>
+      <div><span>→</span><div>Is it from the microbes, the host or the diet?<small>origin for every metabolite</small></div></div>
+      <div><span>→</span><div>What would change with a different diet?<small>tested, not assumed</small></div></div>
+    </div>
+  </div>
+
+  <div class="probs">
+    <div class="prob reveal"><span class="n">PROBLEM 01</span><b>Genes called metabolites</b>
+      <p>A metagenome is reported as if it had measured molecules, when it only ever observed the genes for them.</p>
+      <span class="fix"><b>Solved:</b> every prediction is placed on a seven-step ladder from “genes present” to “measured”, and potential stays potential until a higher step is reached.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 02</span><b>Only production is counted</b>
+      <p>Tools list who can make a molecule and ignore who consumes it, so a pass-through looks like a source.</p>
+      <span class="fix"><b>Solved:</b> producers and consumers are counted together, per taxon and per genome, with the net balance reported.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 03</span><b>Microbe, host or diet?</b>
+      <p>A molecule found in the gut is credited to bacteria by default, even when the host or the food could account for it.</p>
+      <span class="fix"><b>Solved:</b> network expansion from the diet, run with and without the host's own metabolism, decides which source can actually make it.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 04</span><b>One answer, no conditions</b>
+      <p>Metabolic capacity is reported as a fixed property, although it depends on what the community is being fed.</p>
+      <span class="fix"><b>Solved:</b> capacity is recomputed under different dietary inputs, so what changes and what does not is visible.</span></div>
+  </div>
+</div></section>
+
+<!-- ================= KANTHA ================= -->
+<section class="pipe" id="kantha" style="--c:#6b3fb3"><div class="wrap">
+  <div class="phead reveal">
+    <div class="mark" style="--c:#6b3fb3">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+        <path d="M8 16h32v24H8z" opacity=".55"/><path d="M8 16l8-8h16l8 8"/>
+        <path d="M12 24h24M12 32h24" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ptitle"><h2>KANTHA</h2><span class="ptag">The discarded half</span><span class="ptag" style="--c:#8a93a3;color:#6b7280;background:#f3f4f6;border-color:#e5e7eb">In development</span></div>
+      <p class="psub">The half of the metagenome everyone throws away.</p>
+      <p class="pline">Host, dietary and eukaryotic DNA turned into food-authenticity, parasite and data-safety answers.</p>
+    </div>
+  </div>
+
+  <figure class="hbart reveal zoom" data-src="assets/suite/kantha.jpg" data-cap="KANTHA — from the handbook">
+    <img src="assets/suite/kantha.jpg" alt="KANTHA handbook illustration">
+    <figcaption>old cloth, new stitches</figcaption>
+  </figure>
+  <div class="meaning reveal">
+    <p>A <em>kantha</em> is made from what others throw away: old saris and worn cloth, layered and stitched by hand until they become something new, warm and worth keeping. Every metagenomics pipeline begins by discarding DNA — the animal's own, the plants it ate, the fungi and parasites that came with it. KANTHA <em>keeps that half and stitches it into answers</em>.</p>
+    <div class="asks">
+      <div><span>→</span><div>Is this meat really what the label says?<small>species, mixtures, hidden pork</small></div></div>
+      <div><span>→</span><div>Are there parasites the bacterial pipelines never see?<small>eukaryotes, by marker genes</small></div></div>
+      <div><span>→</span><div>Is this data safe to share?<small>human DNA removed before release</small></div></div>
+    </div>
+  </div>
+
+  <div class="probs">
+    <div class="prob reveal"><span class="n">PROBLEM 01</span><b>The label is taken on trust</b>
+      <p>Meat sold as one animal may contain another, and nobody checks the DNA that has already been sequenced.</p>
+      <span class="fix"><b>Solved:</b> every host read is matched against a panel of species by mitochondrial DNA and confirmed with nuclear DNA.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 02</span><b>“No pork”, by assumption</b>
+      <p>In halal and other religious food chains the absence of pork is asserted rather than tested.</p>
+      <span class="fix"><b>Solved:</b> a dedicated screen reports pork DNA against a stated detection limit — yes or no, with its limit.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 03</span><b>How many animals in this mince?</b>
+      <p>Minced meat can mix several animals, which changes both food-safety risk and price.</p>
+      <span class="fix"><b>Solved:</b> distinct mitochondrial haplotypes are counted from the reads — a species mix with evidence, not a guess.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 04</span><b>The eukaryotes nobody looks for</b>
+      <p>Bacterial pipelines discard fungal and parasite reads, so organisms of real clinical interest are never reported.</p>
+      <span class="fix"><b>Solved:</b> eukaryotes are detected from marker genes in the same data, alongside the bacterial result.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 05</span><b>Human DNA shipped with the data</b>
+      <p>Host reads carrying identifiable human sequence travel with public submissions.</p>
+      <span class="fix"><b>Solved:</b> human DNA is identified and removed before release, and the removal is documented.</span></div>
+    <div class="prob reveal"><span class="n">PROBLEM 06</span><b>Fresh, cooked or old?</b>
+      <p>Sample condition changes what the DNA can support, yet it is rarely reported with the result.</p>
+      <span class="fix"><b>Solved:</b> damage and fragmentation signals are summarised so each claim is read in the right context.</span></div>
+  </div>
+</div></section>
+
+<!-- ================= ACCESS ================= -->
+<section class="pipe" id="access"><div class="wrap">
+  <div class="access reveal">
+    <div class="k">Access</div>
+    <h3>Full pipelines and code — available from the author on request</h3>
+    <p><b style="color:#fff">hadirownok@gmail.com</b> · 200335.mb@student.just.edu.bd<br>These pages describe what each pipeline does and the problems it was built to solve. The complete methods, parameters, source code and handbooks are not published here. Researchers who would like to use or evaluate any of the four pipelines are welcome to write to me, and I will share the pipeline and its documentation directly.</p>
+    <div class="btnrow">
+      <a class="btn am" href="mailto:hadirownok@gmail.com?cc=200335.mb@student.just.edu.bd&subject=Pipeline%20request%20%E2%80%94%20TAANT%20%2F%20SUTRA%20%2F%20RONG%20%2F%20KANTHA&body=Dear Hadi,%0D%0A%0D%0AI would like to request access to one of your pipelines.%0D%0A%0D%0APipeline (TAANT / SUTRA / RONG / KANTHA):%0D%0AName:%0D%0AInstitution and department:%0D%0APosition:%0D%0AInstitutional email:%0D%0A%0D%0AWhat I would like to use it for:%0D%0AData type (shotgun metagenome / other):%0D%0ANumber of samples:%0D%0A%0D%0AI understand the pipeline is shared by the author and agree to acknowledge it in any resulting work.%0D%0A%0D%0AKind regards,">Request the pipeline</a>
+      <a class="btn gh" href="https://github.com/HadiRownok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>GitHub — github.com/HadiRownok</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/md-al-hadi-islam" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <p class="ded">Dedicated to Professor Dr. Selina Akter and to Md. Shaminur Rahman, who opened the door to this work and made me passionate about bioinformatics.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© Md. Al Hadi Islam · Department of Microbiology, Jashore University of Science and Technology</span>
+  <span><a href="index.html">hadirownok.github.io</a></span>
+</div></footer>
+<div class="lb" id="lb"><button class="x" aria-label="Close">×</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb');
+document.querySelectorAll('.zoom').forEach(el=>el.addEventListener('click',()=>{
+  document.getElementById('lbimg').src=el.dataset.src;document.getElementById('lbcap').textContent=el.dataset.cap||'';lb.classList.add('open')}));
+lb.addEventListener('click',e=>{if(e.target.id!=='lbimg')lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
